@@ -1,0 +1,11 @@
+rules:
+  - id: php.cmdi.shell-exec
+    cwe: ["CWE-78"]
+    severity: critical
+    pattern: "shell_exec("
+    message: "OS command execution via shell_exec()."
+  - id: php.deser.unserialize
+    cwe: ["CWE-502"]
+    severity: critical
+    pattern: "unserialize("
+    message: "Unsafe PHP unserialize() on potentially untrusted input."

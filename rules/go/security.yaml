@@ -1,0 +1,6 @@
+rules:
+  - id: go.cmdi.exec-command
+    cwe: ["CWE-78"]
+    severity: high
+    pattern: "exec.Command("
+    message: "OS command execution via exec.Command(); validate arguments."

@@ -1,0 +1,72 @@
+{
+  "featureId": "vulnmind-001",
+  "planVersion": "1.0.0",
+  "tasks": [
+    {
+      "taskId": "T1-foundation",
+      "owningAgent": "backend-coder",
+      "requirementTraceability": ["OBJ-1", "ARCH-reproducibility", "ARCH-isolation"],
+      "affectedFiles": ["pyproject.toml", "README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "docker-compose.yml", "Makefile", "policies/*.yaml", "docs/*.md"],
+      "dependencies": [],
+      "validationCommand": "python -m pytest tests/unit",
+      "acceptanceCriteria": ["Project metadata, security policies, docker-compose, and architecture docs exist."],
+      "estimatedRetryLimit": 3,
+      "stopCondition": "All foundation files created"
+    },
+    {
+      "taskId": "T2-migrations",
+      "owningAgent": "flyway-migration",
+      "requirementTraceability": ["DATA-model", "DATA-pgvector"],
+      "affectedFiles": ["database/migrations/V1__init_vulnmind_schema.sql", "database/models/schema.py", "database/repositories/finding_repo.py"],
+      "dependencies": ["T1-foundation"],
+      "validationCommand": "python -m pytest tests/unit/test_database_models.py",
+      "acceptanceCriteria": ["All 14 core tables and finding lifecycle states are defined with Flyway naming."],
+      "estimatedRetryLimit": 3,
+      "stopCondition": "Schema and repository layer validated"
+    },
+    {
+      "taskId": "T3-core-scanners",
+      "owningAgent": "backend-coder",
+      "requirementTraceability": ["OBJ-1", "OBJ-2", "SCANNER-adapter"],
+      "affectedFiles": ["core/repository/*.py", "core/analysis/*.py", "core/intelligence/*.py", "core/findings/*.py", "scanners/**/*.py", "languages/**/*.py", "rules/**/*.yaml"],
+      "dependencies": ["T2-migrations"],
+      "validationCommand": "python -m pytest tests/unit/test_scanners.py tests/unit/test_findings.py",
+      "acceptanceCriteria": ["ScannerAdapter contract, 6 scanner adapters, normalizer, correlator, and deterministic risk scoring pass tests."],
+      "estimatedRetryLimit": 3,
+      "stopCondition": "Core and scanner tests pass"
+    },
+    {
+      "taskId": "T4-agents-orchestrator",
+      "owningAgent": "backend-coder",
+      "requirementTraceability": ["AGENT-8", "WORKFLOW-state-machine", "ARCH-human-approval"],
+      "affectedFiles": ["core/orchestrator/*.py", "agents/**/*.py", "validators/*.py", "remediation/*.py"],
+      "dependencies": ["T3-core-scanners"],
+      "validationCommand": "python -m pytest tests/unit/test_orchestrator.py tests/integration",
+      "acceptanceCriteria": ["8 specialized agents, LangGraph-compatible state machine, independent verification, and remediation patch validation pass."],
+      "estimatedRetryLimit": 3,
+      "stopCondition": "Orchestrator and agent integration tests pass"
+    },
+    {
+      "taskId": "T5-api-reporting-web",
+      "owningAgent": "frontend-integrator",
+      "requirementTraceability": ["REPORT-sarif", "API-fastapi", "UI-dashboard"],
+      "affectedFiles": ["reporting/*.py", "apps/api/**/*.py", "apps/web/**/*"],
+      "dependencies": ["T4-agents-orchestrator"],
+      "validationCommand": "python -m pytest tests/",
+      "acceptanceCriteria": ["SARIF 2.1.0, JSON, HTML, PDF reports, FastAPI app, and Next.js dashboard components are implemented."],
+      "estimatedRetryLimit": 3,
+      "stopCondition": "All tests pass"
+    },
+    {
+      "taskId": "T6-security-validation",
+      "owningAgent": "owasp-security-review",
+      "requirementTraceability": ["SEC-isolation", "SEC-owasp"],
+      "affectedFiles": [".inception-agent/reports/security-vulnmind-001.sarif.json"],
+      "dependencies": ["T5-api-reporting-web"],
+      "validationCommand": "python -m ruff check . && python -m pytest",
+      "acceptanceCriteria": ["Zero lint errors, all tests pass, SARIF 2.1.0 security review report generated with zero CRITICAL/HIGH findings."],
+      "estimatedRetryLimit": 3,
+      "stopCondition": "All gates green"
+    }
+  ]
+}

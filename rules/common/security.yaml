@@ -1,0 +1,11 @@
+rules:
+  - id: common.secrets.aws-access-key
+    cwe: ["CWE-798"]
+    severity: high
+    pattern: "AKIA[0-9A-Z]{16}"
+    message: "Potential hardcoded AWS Access Key ID."
+  - id: common.crypto.weak-md5
+    cwe: ["CWE-327"]
+    severity: medium
+    pattern: "md5("
+    message: "Weak cryptographic hash MD5 detected."

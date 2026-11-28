@@ -1,0 +1,11 @@
+rules:
+  - id: java.sqli.statement-concat
+    cwe: ["CWE-89"]
+    severity: high
+    pattern: "createStatement().executeQuery("
+    message: "Potential SQL injection using unparameterized JDBC Statement."
+  - id: java.deser.object-input-stream
+    cwe: ["CWE-502"]
+    severity: critical
+    pattern: "new ObjectInputStream("
+    message: "Potential insecure Java deserialization via ObjectInputStream."

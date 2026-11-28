@@ -1,0 +1,11 @@
+rules:
+  - id: js.rce.eval-call
+    cwe: ["CWE-95"]
+    severity: critical
+    pattern: "eval("
+    message: "Dynamic code evaluation via eval()."
+  - id: js.xss.innerhtml
+    cwe: ["CWE-79"]
+    severity: high
+    pattern: ".innerHTML ="
+    message: "Potential DOM-based Cross-Site Scripting via innerHTML assignment."

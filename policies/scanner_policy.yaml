@@ -1,0 +1,15 @@
+scanner_policy:
+  fail_closed_on_scanner_error: true
+  record_tool_versions: true
+  record_ruleset_versions: true
+  timeout_seconds: 300
+  enabled_scanners:
+    - semgrep
+    - codeql
+    - joern
+    - trivy
+    - osv
+    - secrets
+  licensing_notes:
+    codeql: "Verify GitHub CodeQL terms before commercial hosted redistribution."
+    semgrep: "Community Edition rulesets subject to Semgrep Registry terms."

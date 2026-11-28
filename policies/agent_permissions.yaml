@@ -1,0 +1,20 @@
+agent_permissions:
+  treat_source_code_as_untrusted: true
+  redact_secrets_before_llm: true
+  forbid_arbitrary_shell: true
+  forbid_original_repo_mutation: true
+  require_human_approval_for:
+    - controlled_verification
+    - patch_application
+    - external_llm_upload
+  modes:
+    passive:
+      allow_active_tests: false
+      allow_patch_generation: false
+    assisted:
+      allow_active_tests: false
+      allow_patch_generation: true
+    controlled_autonomous:
+      allow_active_tests: true
+      allow_patch_generation: true
+      require_authorized_scope: true

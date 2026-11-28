@@ -1,0 +1,26 @@
+{
+  "featureId": "vulnmind-001",
+  "project": "VulnMind AI",
+  "repositoryRoot": "c:\\workspace\\public\\AI-Agent\\vulnMind-Ai",
+  "clarificationGate": "PASSED",
+  "unresolvedQuestions": [
+    {
+      "id": "Q1",
+      "question": "Target directory name",
+      "status": "RESOLVED",
+      "resolution": "c:\\workspace\\public\\AI-Agent\\vulnMind-Ai"
+    },
+    {
+      "id": "Q2",
+      "question": "Phase 1 MVP languages",
+      "status": "RESOLVED",
+      "resolution": "Python, Java, JavaScript/TypeScript, PHP"
+    },
+    {
+      "id": "Q3",
+      "question": "Zero-dependency testability with optional production stack",
+      "status": "APPROVED_ASSUMPTION",
+      "resolution": "Core engine and unit/integration tests work with Python stdlib + pytest; FastAPI/LangGraph/LiteLLM/PostgreSQL adapters supported cleanly."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+sandbox_policy:
+  network_access: deny_by_default
+  disable_build_scripts: true
+  read_only_source_mount: true
+  non_root_user: true
+  drop_capabilities:
+    - ALL
+  forbid_docker_socket_mount: true
+  resource_limits:
+    max_memory_mb: 2048
+    max_cpus: 1.5
+    max_execution_seconds: 300
+  runtime_recommendation: "gVisor or Firecracker microVM for untrusted repository execution"

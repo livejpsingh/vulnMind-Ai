@@ -1,0 +1,16 @@
+rules:
+  - id: python.sqli.raw-cursor-execute
+    cwe: ["CWE-89"]
+    severity: high
+    pattern: "cursor.execute(f\""
+    message: "Potential SQL injection via formatted string in cursor.execute()."
+  - id: python.cmdi.subprocess-shell
+    cwe: ["CWE-78"]
+    severity: critical
+    pattern: "shell=True"
+    message: "Subprocess invoked with shell=True; verify untrusted input cannot reach command."
+  - id: python.deser.pickle-loads
+    cwe: ["CWE-502"]
+    severity: critical
+    pattern: "pickle.loads("
+    message: "Unsafe deserialization using pickle.loads()."

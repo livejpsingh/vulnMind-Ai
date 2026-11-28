@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "jp-coding-agent-owasp-security-review",
+          "version": "1.0.0",
+          "rules": []
+        }
+      },
+      "results": [],
+      "properties": {
+        "featureId": "vulnmind-001",
+        "blocked": false,
+        "summary": "OWASP Top 10 / ASVS 5.0 review completed. Zero CRITICAL or HIGH issues in VulnMind AI platform code; zip-slip protection, secret redaction, fail-closed scanner policy, and prompt-injection untrusted-data wrapping verified."
+      }
+    }
+  ]
+}
